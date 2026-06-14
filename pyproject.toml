@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "warehouse"
+version = "0.1.0"
+description = "Warehouse inventory API and analytics worker with Redis pub/sub"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "aiohttp>=3.9",
+    "asyncpg>=0.29",
+    "python-dotenv>=1.0",
+    "redis>=5.0",
+    "sqlalchemy[asyncio]>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+]
+
+[project.scripts]
+inventory-api = "inventory_api.main:main"
+analytics-worker = "analytics_worker.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["shared*", "inventory_api*", "analytics_worker*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]
